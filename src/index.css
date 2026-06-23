@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;650;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --border-app: #e2e8f0;
+  --text-title: #0f172a;
+  --text-desc: #475569;
+  --text-muted: #94a3b8;
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+}
+
+.dark {
+  --bg-app: #020617;
+  --bg-card: #0f1115;
+  --border-app: #1e293b;
+  --text-title: #e2e8f0;
+  --text-desc: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #60a5fa;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Redefining Tailwind zinc/indigo variables in v4 to reflect the theme config */
+  --color-zinc-50: var(--bg-app);
+  --color-zinc-100: var(--border-app);
+  --color-zinc-150: var(--border-app);
+  --color-zinc-200: var(--border-app);
+  --color-zinc-250: var(--border-app);
+  --color-zinc-350: var(--border-app);
+  --color-zinc-400: var(--text-muted);
+  --color-zinc-500: var(--text-desc);
+  --color-zinc-600: var(--text-title);
+  --color-zinc-800: var(--border-app);
+  --color-zinc-850: var(--border-app);
+  --color-zinc-900: var(--bg-card);
+  --color-zinc-950: var(--bg-app);
+
+  --color-indigo-50: rgba(59, 130, 246, 0.08);
+  --color-indigo-100: rgba(59, 130, 246, 0.15);
+  --color-indigo-600: var(--accent-blue);
+  --color-indigo-750: var(--accent-blue-hover);
+  --color-indigo-700: var(--accent-blue-hover);
+  --color-indigo-950: var(--bg-card);
+}
+
+/* Base style smoothing overrides */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-title);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark body {
+  background-color: #020617;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Redefine card styles dynamically to guarantee Clean Minimalism consistency */
+.bg-white, .bg-zinc-900 {
+  background-color: var(--bg-card) !important;
+  color: var(--text-title) !important;
+}
+
+.border-zinc-100, .border-zinc-150, .border-zinc-200, .border-zinc-250, .border-zinc-800, .border-zinc-850, .border-zinc-900 {
+  border-color: var(--border-app) !important;
+}
+
+/* Scrollbar tuning */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-app);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

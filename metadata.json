@@ -1,0 +1,6 @@
+{
+  "name": "Sales Team Suite",
+  "description": "Seamless full-stack sales team manager and agent sync platform featuring offline persistence, location visualizers, real-time messaging, and Gemini AI performance analytics.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
